@@ -95,7 +95,7 @@ int main() {
 
 ### Uygulama Sorusu
 
-Üç elemanlı bir `float` dizisi tanımlayın ve başlangıçta bu diziye üç not atayın. Daha sonra dizinin ikinci elemanını rastgele bir sayıyla değiştirin. Vize ve final notlarını ağırlıklı olarak hesaplayın. Hesaplanan ortalama 60'tan küçükse bütünleme notunu kullanın. Sonuca göre öğrencinin harf notunu ekrana yazdırın.
+Üç elemanlı bir `float` dizisi tanımlayın ve başlangıçta bu diziye üç not atayın. Vize ve final notlarını ağırlıklı olarak hesaplayın. Hesaplanan ortalama 60'tan küçükse bütünleme notunu kullanın. Sonuca göre öğrencinin harf notunu ekrana yazdırın.
 
 ```c
 #include <stdio.h>
