@@ -91,7 +91,47 @@ int main() {
 
 ---
 
-## 5. Dizi Uygulamalarında Metinler ( Karakter/Char ile String  )
+## 5. Dizi ve Karar Yapılarıyla Not Hesaplama
+
+### Uygulama Sorusu
+
+Üç elemanlı bir `float` dizisi tanımlayın ve başlangıçta bu diziye üç not atayın. Daha sonra dizinin ikinci elemanını rastgele bir sayıyla değiştirin. Vize ve final notlarını ağırlıklı olarak hesaplayın. Hesaplanan ortalama 60'tan küçükse bütünleme notunu kullanın. Sonuca göre öğrencinin harf notunu ekrana yazdırın.
+
+```c
+#include <stdio.h>
+
+int main() {
+    float notlar[3] = {45, 69, 70};
+    int ort = notlar[0] * 0.4 + notlar[1] * 0.6;
+
+    // Final kontrolü: Ortalama 60'tan küçükse bütünleme notu devreye girer.
+    if (ort < 60) {
+        ort = notlar[0] * 0.4 + notlar[2] * 0.6;
+    }
+
+    if (ort <= 100 && ort >= 90) {
+        printf("Harf notunuz: AA");
+    } else if (ort < 90 && ort >= 80) {
+        printf("Harf notunuz: BA");
+    } else if (ort < 80 && ort >= 75) {
+        printf("Harf notunuz: BB");
+    } else if (ort < 75 && ort >= 70) {
+        printf("Harf notunuz: CB");
+    } else if (ort < 70 && ort >= 60) {
+        printf("Harf notunuz: CC");
+    } else {
+        printf("Harf notunuz: FF");
+    }
+
+    return 0;
+}
+```
+
+Bu örnekte `notlar[0]` vize, `notlar[1]` final ve `notlar[2]` bütünleme notu olarak kullanılmıştır. Dizinin indeksleri 0'dan başladığı için ikinci elemana `notlar[1]` ifadesiyle erişilir.
+
+---
+
+## 6. Dizi Uygulamalarında Metinler (Karakter/Char ile String)
 Daha önce tek karakteri (`char harf = 'A';`) öğrenmiştik. C dilinde metin (kelime/cümle), harflerin art arda dizilmesiyle oluşan bir `char` dizisi olarak tutulur. "String" sözcüğü yaygın olsa da C dilinde bunun karşılığı `char diziAd[Harflimit]` biçimindeki dizidir.
 
 - Metin (String) Yazdırma formatı `%s` ile Ekranda fırlatılsa basılır!
@@ -110,7 +150,7 @@ int main() {
 
 ---
 
-## 6. Haftalık Özet
+## 7. Haftalık Özet
 Diziler, bellekte gereksiz yere binlerce farklı değişken adı oluşturmamızı engeller ve listelenen veriler üzerinde verimli işlem yapmamızı sağlar. İndekslerin 0'dan başladığını unutmamalıyız. `for` döngüsünün sayacı 0'dan listenin uzunluğunun 1 eksiğine kadar ilerlediğinde dizilerle tam olarak örtüşür; bu iki yapıyı birlikte kullanmayı gördük.
 
 **Uygulama/Alıştırma Egzersizleri:**
