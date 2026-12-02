@@ -1,22 +1,22 @@
 # Hafta 5: Akış Diyagramları: Semboller, Analiz ve Tasarım - II
 
 ## 1. Giriş ve Ön Hazırlık
-Geçtiğimiz hafta akış diyagramı dünyasına ayak basmış, standart sembollerimizle (Elips, Eşkenar Dörtgen, Dikdörtgen) basit karar ve sıralı kodlamaların diyagram şemalarını incelemiştik. 
+Geçtiğimiz hafta akış diyagramlarını tanımaya başladık, standart sembollerimizle (Elips, Eşkenar Dörtgen, Dikdörtgen) basit karar ve sıralı kodlamaların diyagram şemalarını incelemiştik.
 
-Hafta 3'te "Algoritma 2" konusunda Döngü (Tekrar) mekanizmalarını da sözel metin olarak çalıştık ama işin resmi haline dökmedik. O yüzden, bu 5. haftamızda özellikle Algoritmadaki en zorlayıcı olgu olan **Döngü ve Karmaşık İç İçe Karar** yapılarını "Akış Diyagramlarıyla" görselliğe aktarmaya odaklanacağız. 
+Hafta 3'te "Algoritma 2" konusunda Döngü (Tekrar) mekanizmalarını da sözel metin olarak çalıştık ama işin resmi haline dökmedik. O yüzden, bu 5. haftamızda özellikle Algoritmadaki en zorlayıcı olgu olan **Döngü ve Karmaşık İç İçe Karar** yapılarını "Akış Diyagramlarıyla" görselliğe aktarmaya odaklanacağız.
 
 **Hedefler:**
-- Oku alıp geriye göndererek "Döngü (Loop)" akışını diyagramlaştırmak.
+- Oku alıp geriye göndererek "döngü" akışını diyagramlaştırmak.
 - Sayaç (Counter) ve Toplam mekanizmalarının geometrik yansımalarını öğrenmek.
 - İki veya daha fazla karar (şart/Eşkenar Dörtgen) bağlanan durumlarda çoklu yolları idare etmek.
 
 ---
 
 ## 2. Döngüleri Diyagrama Dökmek Üzerine Ön Bilgi
-Sıralı algoritmaların diyagramlarındaki oklar hep aşağı akar veya sağa / sola seker en nihayetinde de "Bitir" topunda birleşirdi. 
+Sıralı algoritmaların diyagramlarındaki oklar hep aşağı akar veya sağa / sola seker en nihayetinde de "Bitir" topunda birleşirdi.
 **Döngülü** akış şemalarında da karar oklarından biri (Genelde "Evet, daha döngü bitmedi" okudur bu), sürecin aşağıya akan mekanizmasına veda eder, *çizgi yukarı doğru seyrederek eski bir dikdörtgenin başına tekrar bağlanır.*
 
-Döngünün sonsuza girmemesi için daima araya bir "Sayaç" koymalı ve her turda onu 1 attırmak üzere işlem satırını araya sıkıştırmalıyız. Karar şartı her turda bu sayacın son limiti aşıp aşmadığını test edip "Aşmadıysa Devam Et", "Aştıysa Döngüden Çık ve Bitir" denmelidir.
+Döngünün sonsuza girmemesi için daima araya bir "Sayaç" koymalı ve her turda onu 1 artırmak üzere işlem satırını araya sıkıştırmalıyız. Karar şartı her turda bu sayacın son limiti aşıp aşmadığını test edip "Aşmadıysa Devam Et", "Aştıysa Döngüden Çık ve Bitir" denmelidir.
 
 ---
 
@@ -25,14 +25,14 @@ Döngünün sonsuza girmemesi için daima araya bir "Sayaç" koymalı ve her tur
 İlk olarak döngü ve sayaç mantığını gösteren 3 örnek, ardından `for` döngüsünün akış diyagramındaki altıgenlerle gösterildiği 5 basit örnek ele alınmıştır.
 
 ### ÖRNEK 1: Ekrana 5 Kere "Merhaba Dünya" Yazdıran Döngü Algoritması
-Yazılım serüvenlerinde "10 kere tekrar et" komutunu diyagramla ifade edeceğiz. Klasik mantıkla art arda 5 tane çıktı diktörtgeni çizebilecek olmamıza rağmen, ya 100.000 kere istenirse diye döngü sistemini kullanacağız.
+Yazılım serüvenlerinde "10 kere tekrar et" komutunu diyagramla ifade edeceğiz. Klasik mantıkla art arda 5 tane çıktı dikdörtgeni çizebilecek olmamıza rağmen, ya 100.000 kere istenirse diye döngü sistemini kullanacağız.
 
 **Algoritma Adımları:**
 1. Başla
-2. Adim isimli değişkene 1 ataması yap (Adım sayacı)
+2. Adım isimli değişkene 1 ataması yap (Adım sayacı)
 3. Ekrana "Merhaba Dünya" çıkışını ver.
-4. Adim = Adim + 1 yap
-5. Eğer Adim <= 5 ise Adım 3'e GİT. (Büyükse Adım 6'ya devam et)
+4. Adım = Adım + 1 yap
+5. Eğer Adım <= 5 ise Adım 3'e GİT. (Büyükse Adım 6'ya devam et)
 6. Bitir.
 
 **Akış Diyagramı Şeması:**
@@ -42,7 +42,7 @@ graph TD
     B --> C@{ shape: doc, label: "Merhaba Dünya" }
     C --> D[Adim = Adim + 1]
     D --> E{Adim <= 5 mi?}
-    
+
     E -- EVET, Sayi 5'in altinda veya 5'te --> C
     E -- HAYIR, 6 oldu --> F([Bitir])
 ```
@@ -50,7 +50,7 @@ graph TD
 
 ---
 
-### ÖRNEK 2: Kullanıcı Tarafından Belirlenen N Sayısına Kadar Toplam Bulma (1'den N'ye) 
+### ÖRNEK 2: Kullanıcı Tarafından Belirlenen N Sayısına Kadar Toplam Bulma (1'den N'ye)
 Diyelim ki programı çalıştıran kişi sisteme 4 sayısını yazdı. Program 1+2+3+4 hesaplayacak ve bulduğu 10 sayısını çıktı olarak kullanıcıya gösterecek. Limitimiz klavyeden belirleniyor.
 
 **Algoritma Adımları:**
@@ -71,28 +71,28 @@ graph TD
     C --> D[Toplam = Toplam + Tur]
     D --> E[Tur = Tur + 1]
     E --> F{Tur <= N mi?}
-    
+
     F -- EVET, Döngü Devam --> D
     F -- HAYIR, Limiti Aştık --> G@{ shape: doc, label: "Toplam" }
-    
+
     G --> H([Bitir])
 ```
-*Açıklama:* Tur değeri limit sayısını her bir arttırdığında D e bağlanan koca bir tur çemberine girer. Limit aşıldığında sistem çemberi kollarından kopararak Hayır okunu seçer ekrana skoru yazar. Döngü ile Karar mekanizmasının sanatına harika bir taslaktır.
+*Açıklama:* Tur değeri her artırıldığında sistem D düğümüne bağlanan döngüye girer. Limit aşıldığında döngüden çıkar, Hayır okunu izler ve sonucu ekrana yazar. Bu, döngü ile karar mekanizmasının birlikte kullanımına güzel bir örnektir.
 
 ---
 
 ### ÖRNEK 3: Kullanıcı Pozitif veya Sıfır Girdiği Sürece Girdiği Sayıları Toplayan Sistemin Akış Şeması
-Bu örnek, yazılımda "Sonsuz Döngüye veya Şarta Bağlı Döngüye (While)" örnektir. Limiti önceden bilmeyiz, tek derdi; "Kullanıcı önüne gelen ekrana Eksi (-) sayılar (-4 gibi) girmediği SÜRECE" işlemi tekrarlatıp yazılan sayıları kumbaraya atsın, kullanıcı negatif girer girmez o sayıyı almayıp eskilerin tüm toplamını verip işlemi kırsın (programı bitirsin).
+Bu örnek, yazılımda "Sonsuz Döngüye veya Şarta Bağlı Döngüye (While)" örnektir. Limiti önceden bilmeyiz, tek derdi; "Kullanıcı önüne gelen ekrana Eksi (-) sayılar (-4 gibi) girmediği SÜRECE" işlemi tekrarlatıp yazılan sayıları kumbaraya atsın, kullanıcı negatif girer girmez o sayıyı almayıp eskilerin tüm toplamını verip işlemi sonlandırsın (programı bitirsin).
 
 **Algoritma Adımları:**
 1. Başla.
 2. Hafızada Toplam değerine sıfır ver (`Toplam=0`).
 3. Dışarıdan Sayı İste.
 4. Girilen `Sayi >= 0` mı sorusunu Karara bağla.
-5. Eğer Sıfır'dan büyük/eşitse (Şart Tutuyorsa): 
+5. Eğer Sıfır'dan büyük/eşitse (Şart Tutuyorsa):
    `Toplam = Toplam + Girilen Sayi` formülünü yap.
     Ardından yine Adım 3'e çık, yeni bir sayı girmesini iste (Yine Karara gelsin vb).
-6. Eğer Sıfır'dan değil, Eksiyse (negatif-şart tutmuyorsa): 
+6. Eğer Sıfır'dan değil, Eksiyse (negatif-şart tutmuyorsa):
    O koldan kop, Ekrana "Su Ana Kadar Girilen Toplamınız= Toplam", yazdır.
 7. Bitir.
 
@@ -100,18 +100,18 @@ Bu örnek, yazılımda "Sonsuz Döngüye veya Şarta Bağlı Döngüye (While)" 
 ```mermaid
 graph TD
     A([Başla]) --> B[Toplam = 0]
-    
+
     B --> C[/Kullanıcıdan Bir Sayı Girilmesini İste/]
-    
+
     C --> D{Girilen Sayı >= 0 mı?}
-    
+
     D -- EVET, Kapsamda --> E[Toplam = Toplam + Sayi]
     E --> C
-    
+
     D -- HAYIR, Negatif Bir Rakam Girdi --> F@{ shape: doc, label: "Toplam" }
     F --> G([Bitir])
 ```
-*Açıklama:* Bu döngümüzde net bir 'Sayac = Sayac+1' durumu yok, şart kullanıcıya bağlandı. Kullanıcı klavyeden -5 yazmadığı müddetçe, sistem sonsuza kadar onu (C) aşamasıyla (E) aşaması arasında defalarca çalışabilecek bir kafesin içerisine attı. Yazılımların interaktif olarak insana hizmet etmesini saplayan kilit prensip buradaki diyagramdır.
+*Açıklama:* Bu döngümüzde net bir 'Sayaç = Sayaç+1' durumu yok, şart kullanıcıya bağlandı. Kullanıcı klavyeden -5 yazmadığı müddetçe, sistem sonsuza kadar onu (C) aşamasıyla (E) aşaması arasında defalarca çalışabilecek bir kafesin içerisine attı. Yazılımların interaktif olarak insana hizmet etmesini saplayan kilit prensip buradaki diyagramdır.
 
 ---
 
@@ -231,7 +231,7 @@ graph TD
     C -- Şart yanlış --> E@{ shape: doc, label: "faktoriyel değerini yazdır" }
     E --> F([Bitir])
 ```
-**II.Yol**  
+**II.Yol**
 ![Faktöriyel akış diyagramı](images/faktoriyel.svg)
 
 

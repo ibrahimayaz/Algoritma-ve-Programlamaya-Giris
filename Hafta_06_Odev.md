@@ -1,6 +1,6 @@
 # Hafta 6 Ödevi - Değişken İsimlendirme Kuralları
 
-### Soru 1: Değişken İsimlendirme Kuralları (30 Puan)
+### Soru 1: Değişken Adlandırma Kuralları (30 Puan)
 Aşağıdaki cümlelerde boş bırakılan yerleri uygun sözcüklerle tamamlayınız. Ardından verilen değişken adlarının her birini **Geçerli** veya **Geçersiz** olarak işaretleyiniz. Geçersiz olan her ad için hangi kurala uymadığını gerekçesiyle açıklayınız.
 
 1. C dilinde bir değişken adı bir harf veya __________ ile başlayabilir; __________ ile başlayamaz.

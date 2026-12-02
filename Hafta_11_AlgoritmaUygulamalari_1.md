@@ -3,9 +3,9 @@
 ## 1. Giriş ve Ön Hazırlık
 Geride bıraktığımız 10 hafta boyunca programlamanın temellerini (değişkenler, operatörler), algoritmik düşüncenin görselleştirilmesini (akış diyagramları) ve bunların C dili üzerindeki pratik yansımalarını (karar yapıları, döngüler, diziler ve fonksiyonlar) etraflıca inceledik.
 
-Peki gerçek dünyada bir mühendis veya yazılımcı olarak karşılaştığımız problemleri nasıl çözeriz? Sadece "for döngüsü nasıl yazılır" bilmek yeterli midir? Hayır. Önemli olan, karşıdaki karmaşık problemi küçük paçalara ayırmak ve eldeki araçları (döngü, dizi, fonksiyon) kullanarak adım adım o çözümü inşa etmektir. 
+Peki gerçek dünyada bir mühendis veya yazılımcı olarak karşılaştığımız problemleri nasıl çözeriz? Sadece "for döngüsü nasıl yazılır" bilmek yeterli midir? Hayır. Önemli olan, karşıdaki karmaşık problemi küçük paçalara ayırmak ve eldeki araçları (döngü, dizi, fonksiyon) kullanarak adım adım o çözümü inşa etmektir.
 
-Bu ve takip eden iki haftada (Algoritma Tasarımı I-II-III), öğrendiğimiz tüm bu soyut ve somut araçları harmanlayarak, temel seviyeden karmaşık seviyeye doğru **Gerçek Problem Çözme (Problem Solving)** ve **Uygulama Senaryoları** üzerine çalışacağız. 
+Bu ve takip eden iki haftada (Algoritma Tasarımı I-II-III), öğrendiğimiz tüm bu soyut ve somut araçları harmanlayarak, temel seviyeden karmaşık seviyeye doğru **Gerçek Problem Çözme (Problem Solving)** ve **Uygulama Senaryoları** üzerine çalışacağız.
 
 **Hedeflerimiz:**
 - Basit matematiksel problemleri "Fonksiyon + C Dili + Algoritma" mantığıyla mimarileştirmek.
@@ -29,37 +29,37 @@ Ana işlemleri bir fonksiyona atarak profesyonel tasarım yapıyoruz.
 ```c
 #include <stdio.h>
 
-// MATEMATIK FONKSIYONUMUZ 
+// MATEMATIK FONKSIYONUMUZ
 int faktoriyelHesapla(int GelenSayi) {
     int sonuc = 1;
     // For ile 1'den Gelen Sayiya dogru bir yuruyus
     for(int i = 1; i <= GelenSayi; i++) {
         sonuc = sonuc * i; // Her adimda onceki sonucu yeni i ile carp, uzerine yaz.
     }
-    return sonuc; 
+    return sonuc;
 }
 
 int main() {
     int girilenSayi;
     printf("Faktoriyeli hesaplanacak sayiyi giriniz (Orn: 5): ");
     scanf("%d", &girilenSayi);
-    
-    // Eger 0'dan kucuk bir negatif degeri girerse algoritma kirilip hata vermeli (If Kontrolu)
+
+    // Negatif bir değer girilirse if koşuluyla hata durumu ele alınır.
     if(girilenSayi < 0) {
         printf("Hata! Negatif sayilarin faktoriyeli olmaz.\n");
     } else {
-        // Fonksiyon cagirilir, direkt printf "icinden" fonskyion calistirip firlatilabir.
+        // Fonksiyon çağrılır ve sonucu doğrudan printf içinde kullanılır.
         printf("%d sayisinin faktoriyeli = %d dir.\n", girilenSayi, faktoriyelHesapla(girilenSayi));
     }
-    
+
     return 0;
 }
 ```
 
 ---
 
-## 3. Matematiksel Analiz Algoritması: Asal Sayı Bulma 
-Asal sayı, sadece 1'e ve kendisine tam bölünebilen 1'den büyük tam sayılardır (2, 3, 5, 7, 11...). 
+## 3. Matematiksel Analiz Algoritması: Asal Sayı Bulma
+Asal sayı, sadece 1'e ve kendisine tam bölünebilen 1'den büyük tam sayılardır (2, 3, 5, 7, 11...).
 Bunu algoritma ile tespit etmenin mantığı nedir? Bir sayının asal olup olmadığını anlamak için, o sayıyı 2'den başlayarak kendisine kadar (veya yarısına kadar) tüm sayılara tek tek **Mod (%)** mantığıyla bölmeye çalışırız. Eğer "bölümünden kalan 0" olan (yani tam bölen) BİR TANE BİLE sayı çıkarsa o sayı asal değildir. Hiç bölen çıkmazsa Asaldır!
 
 **Bu felsefenin C Kodu Tasarımı (Bayrak Mekanizması):**
@@ -69,23 +69,23 @@ Bunu algoritma ile tespit etmenin mantığı nedir? Bir sayının asal olup olma
 #include <stdio.h>
 
 void AsalMiKontrolEt(int TestEdilecekNumara) {
-    int bayrak = 1; // Basta 1(Asal) Kabul edip basliyoruz 
-    
-    // Eger 0, 1 gibi sayilar verilirse kurali bastan keseriz:
+    int bayrak = 1; // Basta 1(Asal) Kabul edip basliyoruz
+
+    // 0 ve 1 gibi sayılar için kuralı baştan uygularız:
     if(TestEdilecekNumara <= 1){
-         bayrak = 0; 
-    } 
+         bayrak = 0;
+    }
     else {
          // Dongu 2 den baslar, sayiya varmadan kendi icinde biter
          for (int i = 2; i < TestEdilecekNumara; i++) {
              // Mod isareti kalana bakar (% == 0 tam bolundu demektir!)
-             if (TestEdilecekNumara % i == 0) { 
+             if (TestEdilecekNumara % i == 0) {
                  bayrak = 0; // Bayrak Dustu (Kural Bozuldu. Asal degil)
-                 break; // Tek bir tane bilene yakaladiysa milyonlara varmaya gerek yok! Donguyu HEMEN KIR !! 
+                 break; // Tek bir tane bilene yakaladiysa milyonlara varmaya gerek yok! Donguyu HEMEN KIR !!
              }
          }
     }
-    
+
     // Bayrak durumu 1 kalabildiyse demek ki IF lere hic Dusmedik..
     if (bayrak == 1) {
         printf("BILGI : >> %d Sayisi Muazzam Bir ASAL SAYIDIR! \n", TestEdilecekNumara);
@@ -98,10 +98,10 @@ int main() {
     int klavyeGiris;
     printf("Asal Mı Sorusuna Sokulacak Deger: ");
     scanf("%d", &klavyeGiris);
-    
+
     // Sadece Void e gonderir isini bekleriz!
     AsalMiKontrolEt(klavyeGiris);
-    
+
     return 0;
 }
 ```
@@ -123,17 +123,17 @@ Algoritma ve C sınavlarının, problem sorularının favori başlığıdır. Di
 int RakamToplamiAyirici(int sayimiz) {
     int basamak;
     int toplam = 0;
-    
+
     // Sayi "0" kalana kadar parcalanacagi Surece WHILE döner;
     while( sayimiz > 0 ) {
-         
+
          basamak = sayimiz % 10;   // Ornegin basinda 456' nin 6' sini (% Mod'la) yakaladi!
          toplam = toplam + basamak; // 6'yı birikim Depoyasa Koydu (Toplam=6).
-         
-         sayimiz = sayimiz / 10;   // Mod(%) almadan, tam sayi integer de 10 a böldü ve (sayi=45) haline  indiridi ! 
+
+         sayimiz = sayimiz / 10;   // Mod(%) almadan, tam sayi integer de 10 a böldü ve (sayi=45) haline  indiridi !
          // Dongu Uste cikar. Bu defa 45 'in mod10 'unualir = (5)' i Yakalar!! Toplama ekler vs..
     }
-    
+
     return toplam;
 }
 
@@ -146,8 +146,8 @@ int main() {
 
 ---
 
-## 5. Hafta Özeti ve Çıkarımlar
-Bu haftayla birlikte; soyut olarak işlediğimiz C komutlarınızın, "Zeka küpü" şeklindeki problemlerin parçalanmasında nasıl işlediğine çok sağlam üç örnek (Faktöriyel / Toplama, Bayrak-Asal tespit, Rakam Koparma Döngüsü) verdik. Mühendislik ve yazılımcılıkta bu iskelet (özellikle bölüp modunu alarak parça tespit etmek vb) mantıkları binlerce projenin kalbinde aynen tekrarlanır.
+## 5. Haftalık Özet ve Çıkarımlar
+Bu hafta, soyut olarak işlediğimiz C komutlarının problemlere uygulanışını üç örnekle gördük: faktöriyel hesaplama, bayrak kullanarak asal sayı tespiti ve rakamları ayırma. Bu temel mantıklar, özellikle bölme ve mod alma işlemleriyle parça tespit etme yaklaşımı, çok sayıda projenin temelinde tekrar kullanılır.
 
 **Laboratuvar / Alıştırma Görevleri:**
 1. C editörüne veya defterinize, "Armstrong / Mükemmel Sayı" bulan algoritma programı kurgulayın. (Mükemmel Sayı Algoritması Şudur: Kendisi hariç "tam bölenlerinin" toplamı, yine kendisine eşit olan sayıdır.. Örn 6 sayısının bölenleri 1, 2 ve 3 tür. Toplamı da = 6 Ettiği için Mükemmeldir.) Bu hesabı yukarıdaki Mod ( % == 0) mantığını kullanarak, Toplama for una döktürün!

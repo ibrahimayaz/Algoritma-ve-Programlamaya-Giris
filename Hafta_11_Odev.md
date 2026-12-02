@@ -1,7 +1,7 @@
 # Hafta 11 Ödevi - Diziler (Arrays) ve Fonksiyonlar (Functions)
 
 **Teslim Kuralları ve Önemli Uyarılar:**
-* Bu ödevi (PDF veya Word formatında), belirtilen son teslim tarihine kadar **Öğrenme Yönetim Sistemine (ÖYS/LMS)** yüklemeniz gerekmektedir. 
+* Bu ödevi (PDF veya Word formatında), belirtilen son teslim tarihine kadar **Öğrenme Yönetim Sistemine (ÖYS/LMS)** yüklemeniz gerekmektedir.
 * Tıpkı önceki ödevlerinizde olduğu gibi, **tüm sorular tamamen Öğrenci Numaranıza ve Kişisel Bilgilerinize göre** çözülmek zorundadır. Yapay zekanın tek tip üreteceği standart anonim (örnek) verilerle teslim edilen ödevler kesinlikle değerlendirilmeyecek ve sıfır (0) notu verilecektir. Soruların amacı kopyala-yapıştır kod yazmanız değil, ilgili kodu kendi verinizle elle analiz (Trace) etmenizdir.
 
 ---
@@ -11,11 +11,11 @@ Kendi **Öğrenci Numaranızın** rakamlarını, tam sayı dizisinin (array) ele
 
 1. Öğrenci numaranızın uzunluğu kadar kapasitesi olan bu diziyi C dilinde tanımlayınız.
 2. Bir `for` döngüsü kullanarak dizinin içindeki elemanları (rakamları) baştan sona tarayınız.
-3. Dizinin içinde gezinen bu döngüde bir `if` şartı kurgulayınız: Eğer dizinin o anki index'inde bulunan rakam **ÇİFT BİR SAYI ise**, o rakamın değerini **Kendi İsminizin harf sayısı** kadar artırınız. Rakam **TEK SAYI ise** hiçbir işlem yapmayıp dizide aynen bırakınız.
+3. Dizinin içinde gezinen bu döngüde bir `if` şartı kurgulayınız: Eğer dizinin o anki indeks'inde bulunan rakam **ÇİFT BİR SAYI ise**, o rakamın değerini **Kendi İsminizin harf sayısı** kadar artırınız. Rakam **TEK SAYI ise** hiçbir işlem yapmayıp dizide aynen bırakınız.
 4. Bu işlemi yapan C kod parçasını (sadece dizi, for ve if kısmı yeterlidir) ödev kağıdınıza yazınız.
 5. **Kritik Adım:** Yazdığınız bu koda kendi numaranızı girdiğinizde; algoritma çalıştığı an itibariyle RAM'de dizinizin **EN SON DURUMUNUN (dizinin son halindeki rakamların)** ne olacağını manuel (elle) hesaplayarak kodun altına açıkça yazınız.
 
-### Soru 2: Kurye (Return) Fonksiyon Tasarımı ve Main'den Çağrı (50 Puan)
+### Soru 2: Değer Döndüren (`return`) Fonksiyon Tasarımı ve `main`den Çağrı (50 Puan)
 Bu soruda `main()` ana mekanizmasından tamamen bağımsız, özel bir matematiksel Alt-Program (Function) tasarlayacaksınız.
 
 1. **Fonksiyon Tanımlama:** Geriye `int` (Tamsayı) döndüren ve adı **Kendi İsminiz** olan (Örneğin: `int islemAhmet(...)` veya `int ayseHesapla(...)` şeklinde) bir C fonksiyonu oluşturunuz.

@@ -13,14 +13,14 @@ Bu son haftamız, yeni bir konu öğrenmekten ziyade, baştan sona tüm modülle
 ---
 
 ## 2. Programlamanın Zihinsel Temeli (Hafta 1-3 Tekrarı)
-Sürekli vurguladığımız gibi programlama dili bilmek (C kodu yazabilmek) sadece bir "kural" (syntaX) bilmektir. Asıl önemli olan "Problemi nasıl parçalayacağını bilmektir" ve buna biz `Algoritma` diyoruz.
-- Bilgisayar elektronik tepkimeleri 0 ve 1 olarak algılar, Derleyiciler (Compiller) İngilizce harflerle yazdığımız kodları derleyerek makinenin 0 ve 1 diline basarlar.
+Sürekli vurguladığımız gibi programlama dili bilmek (C kodu yazabilmek) sadece bir "kural" (syntax) bilmektir. Asıl önemli olan "Problemi nasıl parçalayacağını bilmektir" ve buna biz `Algoritma` diyoruz.
+- Bilgisayar elektronik tepkimeleri 0 ve 1 olarak algılar, Derleyiciler (Compiler) İngilizce harflerle yazdığımız kodları derleyerek makinenin 0 ve 1 diline basarlar.
 - Problemler "Giriş (input) -> İşleme Süreçleri -> Çıkış (output)" olarak süzülür.
-- Operatörler Algoritmanın kalbidir. Matematik (`+`, `-`, `/`, `%`) kadar mantık süzgecini ( `&&` VE, `||` VEYA, `! ` DEĞİL ) kurmayı ilk haftalarda cebimize oturttuk.
+- Operatörler algoritmanın kalbidir. Matematiksel (`+`, `-`, `/`, `%`) ve mantıksal (`&&` VE, `||` VEYA, `!` DEĞİL) işleçleri ilk haftalarda öğrendik.
 
 ---
 
-## 3. Akış Diyagramları Dönem Tekrarı (Hafta 4-5) 
+## 3. Akış Diyagramları Dönem Tekrarı (Hafta 4-5)
 Bir inşaat mühendisi eve başlamadan kroki çizmek zorundaysa, bir yazılımcının "Flowchart" çizmeye o denli ihtiyacı vardır.
 
 **Geometrik Temellerin Hatırlanması:**
@@ -37,49 +37,49 @@ graph TD
     C -- HAYIR (Normal Akış) --> E[Sistem Kaydediyor..]
     E --> F([Biitir])
 ```
-*Görüldüğü üzere Akış Diyagramlarındaki "Okların" kendi üzerine attığı turlar, kodlara "DÖNGÜ/SAYAÇ" ve "Karar IF" leri olarak kazınan evrensel evcil mekanizmalardır.*
+*Görüldüğü üzere akış diyagramlarında okların kendi üzerine dönmesi, kodlarda döngü ve sayaç yapılarına; karar düğümleri ise `if` koşullarına karşılık gelir.*
 
 ---
 
 ## 4. C Programlarının Alt Yapısı ve Bileşenleri (Hafta 6-8)
-Akıştan koda geçtiğimiz dönem olan C Dili kuralları. C gibi köklü bir dil, hafızayı çok cimri kullanır.
-Değişken tanımlamadan aslen hareket edemeyiz. Sisteme veri tipini bildirtmeye mahkumuz: 
-1. `int` : Tam sayı yapısı. Ekranda `%d` çağırılır.
-2. `float`: Süratlı (küsürlü) ondalık değer. Yansıması `%f` dir.
-3. `char`: Tek seferli bir Karakter ('x'). Çağrısı `%c` dır.
+Akıştan koda geçtiğimiz dönemde C dilinin temel kurallarını öğrendik. C, belleğin verimli kullanılmasını önemseyen bir dildir.
+Değişken tanımlamadan işlem yapamayız; bu nedenle her değişkenin veri tipini belirtmeliyiz:
+1. `int`: Tam sayı türü. Ekrana yazdırmak için `%d` kullanılır.
+2. `float`: Ondalık değer türü. Ekrana yazdırmak için `%f` kullanılır.
+3. `char`: Tek karakter türü (`'x'`). Ekrana yazdırmak için `%c` kullanılır.
 
-**Kullanım Hatası Tuzağı:** "Değişkenleri büyük-küçük harfle yazar ve sonrasında hata alırım (C Dili Case Sensitivedir)". Komut bitimine Noktalı virgül (`;`) konulmasını hatırlayanız (C'de en büyük syntax fail'leridir). `scanf( "%d", &AdresKarti ) ` bölümünde Ampersand( `&` ) i koymayı unuttuğumuz için verilerin klavyeden sekmesidir (En çok unutulan!). 
+**Kullanım hatası tuzağı:** C dili büyük-küçük harfe duyarlıdır; değişken adlarını her yerde aynı biçimde yazın. Komutların sonuna noktalı virgül (`;`) koymayı unutmayın. `scanf("%d", &AdresKarti)` çağrısında `&` işaretini unutmak, girilen verinin değişkene aktarılmasını engeller.
 
 ### 4.1.  Şart (Karar) Bloğu: `if - else if - else`
-Bir akış şemasının can noktası.. Bilgisayar kendi mantığını konuşturamaz, siz sormalısınız.
+Bir akış şemasının temel noktası karar yapısıdır. Bilgisayar kendi başına karar veremez; koşulları programcı tanımlar.
 ```c
  if ( Bakiye >= Fiyat  && SicilTemiz == 1 ) {
-       // Ikiside ayni anda (&&) okeyse, urun satilir.. 
+       // Ikiside ayni anda (&&) okeyse, urun satilir..
  } else {
        // Hicbiri degilse Cihaz C-Kolanin bu tarafina atlar..
  }
 ```
 
 ### 4.2. Döngü Çemberleri: `for` ve `while`
-Sayısız kod yazmaktansa bloğu başa sarmak(Turlamak..).
-- `while()` içerisi şart "Doğru yansıttığı sürece" döner. Sayaçları veya (Kopartma kırıcı eylemi `break;` ) el gücünüzle içeresine atmak sizlerin görevindedir.
-- `for( baslangic;  bitisin sarti;  sayac ) `  Üç silahşörleri de  ana yörungesinde bulundurup pratiklik, Arraylere tura basıp okumasındaki can damarıdır!  
+Sayısız kod satırı yazmak yerine aynı bloğu koşul sağlandığı sürece tekrar çalıştırabiliriz.
+- `while()` koşul doğru olduğu sürece döner. Sayaçları veya döngüyü sonlandıran `break;` ifadesini uygun yere eklemek programcının görevidir.
+- `for (başlangıç; bitiş koşulu; sayaç)` üç bölümün tamamını tek satırda birleştirir ve dizileri taramak için pratik bir yapı sunar.
 
 ---
 
 ## 5. İleri Düzey Taşıyıcılar ve Modüller (Hafta 9-13)
-Dönemimizin son çeyreği "Profesyonelleşen Bir Mühendislige" zemin atmıştı:
+Dönemimizin son çeyreğinde daha gelişmiş veri yapıları ve problem çözme teknikleri üzerinde çalıştık:
 
-1. **Diziler (Arrays):** Aynı tarzda verilerden (Yüzlerce isçinin Maaşı) 500 kere değişken (`int X , M, b, c` vs..) kurgulamaktansa; `int Maaslar[500]` deyip tren katarına dökme işidir... Unutulmaz kural, Index sayıları ( 0 dan Baslamasıdır ) !! Ve Arrayslerle ile Forlar birbirine zincirlemli mükemmel çalışırlar.
-2. **Fonksiyonlar (Functions / `void` ve Parametrik GeriDönenler):** Dev mimariyi sadece ve sadece kalabalık Spagetti (Tek Main Parantezi içerisnde )  yığarsanız Proje yönetilemez hal alır ! Ana kısımdan sökülüp `ToplamiCekarttir( float Tutar1) ` tipindeki mini Metotçular oluşturulmalıdır.. Onlar Return (Kuryelerler) cevap verir . Sizde sadece Main den adını seslenir ve komutunu oynatılır tutarlarsınız ! 
-3. **Algoritma Pratikliği ve Problem Süzme :** Max- Min Bulmalarda for esnasında kralı baştan tutmak; Arrayların elemanlarını Bubble Sort benzeri Geçici Kutularla (Swap, Temp takas mantıklarıyla) C dilinin döngüsel for gücünde kaynatılarak Liste sırlama  programlarına geçilmiştir .
+1. **Diziler (Arrays):** Aynı türden veriler için 500 ayrı değişken (`int X, M, b, c` vb.) tanımlamak yerine `int Maaslar[500]` biçiminde tek bir dizi oluşturabilirsiniz. Unutulmaması gereken kural, indekslerin 0'dan başlamasıdır; diziler ve `for` döngüleri birlikte verimli çalışır.
+2. **Fonksiyonlar (Functions / `void` ve değer döndüren fonksiyonlar):** Büyük bir programı tek `main` bloğunda toplamak kodu karmaşıklaştırır. Bunun yerine belirli görevleri yapan fonksiyonlar oluşturulur; `main` bu fonksiyonları çağırır ve dönen sonuçları kullanır.
+3. **Algoritma Pratikliği ve Problem Süzme:** Max-Min bulmada ilk elemanı başlangıç değeri kabul etmeyi; dizi elemanlarını Bubble Sort benzeri geçici kutularla (Swap/Temp takas mantığıyla) sıralamayı öğrendik.
 
 ---
 
 ## 6. Veda ve Daha İlerisine Taşıyacak Kariyer Öğütleri
-C dili size bir dilin programlama kalbini dikte ettirerek çokça sabrınızı dener. Eğer siz (Sıralı if ler, Scanf girişlerine ki o mantıkla ve Fonksiyon yollamaların) mekanizmaları ne amaçla koyduğumu sezerseniz Python da 1 haftada uzmanlaşmaya ;  C# & Java da Nesne (Object) disiplinlerine direk basamağa oturrsunuz . 
+C dili programlama temellerini öğrenirken sabrınızı sınar. Sıralı `if` yapılarının, `scanf` girişlerinin ve fonksiyon çağrılarının neden kullanıldığını kavrarsanız Python'a, C#'a ve Java'ya geçişiniz kolaylaşır.
 
-Algoritma mantığı bitmez, yeni bir proje geliştirdiğinizde "Hadi Kod yazalım C compiler Acayım!" denmez. Eline Kurşunlu Kalem ile A4 alınarak :  Adım  1 "Kullanıcı Cıkıyor" .. Adım 2 : "Bunu For lamalıyım " diye taslak cizilmesine Mühendisligin Analitiksel Düşüncesi diyoruz ve Önlisans programımızda sizin için biçilmiş misyon budur.. 
+Algoritma mantığı bitmez. Yeni bir projede doğrudan kod yazmaya başlamadan önce kâğıt üzerinde adımları ve gerekli döngüleri taslak hâlinde planlamak, mühendislikteki analitik düşüncenin temelidir.
 
-Başarılar dileriz, Geleceğin parlayan Programcıları! 
+Başarılar dileriz, Geleceğin parlayan Programcıları!
 (Algoritma & Programlamaya Giriş Akademik Dönem Sonudur..)

@@ -1,4 +1,4 @@
-﻿# Hafta 5 Ödevi - Algoritma Tasarımı ve Temel Kodlama
+# Hafta 5 Ödevi - Algoritma Tasarımı ve Temel Kodlama
 
 **Teslim Kuralları ve Önemli Uyarılar:**
 * Bu ödevin cevaplarını içeren dosyanızı (PDF veya Word formatında), belirtilen son teslim tarihine kadar **Öğrenme Yönetim Sistemine (ÖYS/LMS)** yüklemeniz gerekmektedir. Zamanında sisteme yüklenmeyen ödevler sistem tarafından otomatik olarak kapatılacak ve değerlendirmeye alınmayacaktır.
@@ -7,18 +7,18 @@
 ---
 
 ### Soru 1: Sözde Kod (Pseudocode) Tasarımı (35 Puan)
-Öğrenci numaralarının her bir hanesi sizin veritabanınızdır. Göreviniz şu:
-Kendi **kendi öğrenci numaranızın** rakamlarını tek tek inceleyen (örneğin 2100456 ise sırayla 2, 1, 0, 0, 4, 5, 6), bu rakamların içerisinden **sadece TEK sayı olanları (1, 3, 5, 7, 9)** tespit edip toplayan, çift sayıları ise es geçen ve kodun sonunda bu toplam değeri ekrana basan algoritmanın **SÖZDE KODUNU (Adım 1. Başla, Adım 2.. şeklinde)** yazınız. 
+Öğrenci numaranızın her hanesi bu soruda kullanılacak veridir. Göreviniz şu:
+Kendi **öğrenci numaranızın** rakamlarını tek tek inceleyen (örneğin 2100456 ise sırayla 2, 1, 0, 0, 4, 5, 6), bu rakamların içinden **sadece tek sayı olanları (1, 3, 5, 7, 9)** tespit edip toplayan, çift sayıları atlayan ve sonunda toplamı ekrana yazdıran algoritmanın **sözde kodunu** (Adım 1. Başla, Adım 2. ... şeklinde) yazınız.
 
-**Kontrol Adımı (Önemli):** Sözde kodu yazdıktan sonra ödev kağıdınızın altına Öğrenci Numaranızı yazıp, tasarladığınız algoritmanın sizin numaranız girdiğinde **tam olarak hangi sonucu** bulacağını adım adım manuel (elle) hesaplayarak algoritmanın doğruluğunu teyit ediniz.
+**Kontrol Adımı (Önemli):** Sözde kodu yazdıktan sonra ödev kâğıdınızın altına Öğrenci Numaranızı yazıp, tasarladığınız algoritmanın sizin numaranız girdiğinde **tam olarak hangi sonucu** bulacağını adım adım manuel (elle) hesaplayarak algoritmanın doğruluğunu teyit ediniz.
 
 ### Soru 2: Akış Diyagramı (Flowchart) Tasarımı (35 Puan)
-Bu soruda **"Kendi Öğrenci Numaranızın EN SON HANESİ"** sizin algoritma **"Zıplama/Artış Miktarınız"** olacaktır. *(Uyarı: Eğer numaranızın son hanesi "0" (Sıfır) ise, sonsuz döngüye girmemesi için artış miktarını mecburen 5 (beş) olarak kabul ederek çözünüz).*
-    
+Bu soruda **"Kendi Öğrenci Numaranızın EN SON HANESİ"** sizin algoritma **"artış miktarınız"** olacaktır. *(Uyarı: Eğer numaranızın son hanesi "0" (Sıfır) ise, sonsuz döngüye girmemesi için artış miktarını mecburen 5 (beş) olarak kabul ederek çözünüz).*
+
 Sıfırdan başlayarak, döngü her döndüğünde sayının üzerine kendi **artış miktarınız kadar** değer eklendiği ve bu toplam sayının **60'ı geçtiği anda durduğu** bir problemin **Akış Diyagramını** tasarlayınız.
 *Örneğin, öğrenci numaranızın sonu 4 ise; 0, 4, 8, 12.. şeklinde sayılar üretilip toplanmalı, koşul 60'ı aşınca diyagram sonlandırılmalıdır.*
 
-* **Çözüm Yönetimi:** Akış diyagramınızı elinizle bir kağıda standart algoritma sembollerini (Paralelkenar, Eşkenar dörtgen, Dikdörtgen vb.) kullanarak çiziniz ve bu çizimin net okunabilir bir fotoğrafını ödev dosyanızın (Word/PDF) içine yerleştiriniz. Bilgisayar çizim araçlarını da (Draw.io, Lucidchart, Mermaid vb.) kullanabilirsiniz.
+* **Çözüm yöntemi:** Akış diyagramınızı elinizle bir kağıda standart algoritma sembollerini (Paralelkenar, Eşkenar dörtgen, Dikdörtgen vb.) kullanarak çiziniz ve bu çizimin net okunabilir bir fotoğrafını ödev dosyanızın (Word/PDF) içine yerleştiriniz. Bilgisayar çizim araçlarını da (Draw.io, Lucidchart, Mermaid vb.) kullanabilirsiniz.
 
 ### Soru 3: Kişiye Özel Döngü ve Sayı Sınıflandırma (30 Puan)
 Bu soruda kullanacağınız değerleri kendi öğrenci numaranızdan türetiniz:
